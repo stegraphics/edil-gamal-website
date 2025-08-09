@@ -140,3 +140,40 @@
   width: 1px;
   height: 1px;
 }
+
+/* Personalizzazione della barra di scorrimento */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(13, 13, 13, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(220, 38, 38, 0.7);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 38, 38, 0.9);
+}
+
+/* Nasconde la barra di scorrimento standard mantenendo la funzionalità */
+@media (max-width: 768px) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(220, 38, 38, 0.7) rgba(13, 13, 13, 0.8);
+  }
+}
+
+/* Stile specifico per il carousel nella pagina Insights */
+.carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-container {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}

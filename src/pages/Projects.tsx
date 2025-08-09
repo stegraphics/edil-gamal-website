@@ -5,7 +5,7 @@ import FadeInSection from '../components/FadeInSection';
 
 export default function Projects() {
   return (
-    <div className="min-h-screen">
+    <div id="top" className="min-h-screen">
       <Header />
       <main className="pb-20">
         {/* Hero section with background images */}

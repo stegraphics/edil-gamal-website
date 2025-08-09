@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Calendar } from 'lucide-react';
 import FadeInSection from './FadeInSection';
 
@@ -111,14 +112,14 @@ export default function ProjectsPreview() {
 
         <FadeInSection delay={300} triggerOnce={false}>
           <div className="text-center">
-            <a
-              href="#"
+            <Link
+              to="/progetti"
               className="font-body inline-flex items-center px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors duration-200 group tracking-wide"
-              onClick={() => window.scrollTo(0, 0)}
+              onClick={() => setTimeout(() => window.scrollTo(0, 0), 100)}
             >
               Vedi tutti i progetti
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
-            </a>
+            </Link>
           </div>
         </FadeInSection>
       </div>
