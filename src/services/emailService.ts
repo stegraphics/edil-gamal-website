@@ -27,6 +27,7 @@ export interface EmailTemplateParams {
   client_type: string;
   message: string;
   to_email: string;
+  [key: string]: string;
 }
 
 // Funzione per inviare email

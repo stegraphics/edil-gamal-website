@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import CustomFooterIcon from './CustomFooterIcon';
 import { handleHashNavigation, scrollToTop } from '../utils/scrollHelper';
@@ -114,7 +113,7 @@ export default function Footer() {
             <div className="space-y-3 font-body tracking-wide">
               <div className="flex items-center">
                 <CustomFooterIcon type="map" className="mr-3" />
-                <span className="text-gray-300">Via Puccini 9, Cinisello Balsamo 22092 (MI)</span>
+                <span className="text-gray-300">Via Puccini 9, Cinisello Balsamo 20092 (MI)</span>
               </div>
               <div className="flex items-center">
                 <CustomFooterIcon type="phone" className="mr-3" />

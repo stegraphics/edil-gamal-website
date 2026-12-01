@@ -1,4 +1,3 @@
-import React from 'react';
 import { Download, FileText } from 'lucide-react';
 
 export default function CompanyProfile() {

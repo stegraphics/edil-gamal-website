@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowRight, Calendar, User } from 'lucide-react';
 import FadeInSection from './FadeInSection';
 

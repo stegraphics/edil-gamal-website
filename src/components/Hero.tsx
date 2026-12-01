@@ -1,14 +1,16 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { ChevronDown } from 'lucide-react';
 import FadeInSection from './FadeInSection';
 import useImagePreload from '../hooks/useImagePreload';
 import { handleHashNavigation } from '../utils/scrollHelper';
+
+type MouseLike = { clientX: number };
 
 export default function Hero() {
   const [currentImage, setCurrentImage] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const sliderRef = useRef(null);
+  const sliderRef = useRef<HTMLDivElement>(null);
   
   const images = [
     '/lavoro-serale.jpg',
@@ -28,7 +30,7 @@ export default function Hero() {
   }, [forcePreload]);
 
   // Funzione per cambiare immagine con transizione fluida (ottimizzata con useCallback)
-  const changeImage = useCallback((index) => {
+  const changeImage = useCallback((index: number) => {
     if (index >= 0 && index < images.length && !isTransitioning) {
       setIsTransitioning(true);
       setCurrentImage(index);
@@ -38,7 +40,7 @@ export default function Hero() {
       const startTime = performance.now();
       const duration = 1000;
       
-      const animateTransition = (currentTime) => {
+      const animateTransition = (currentTime: number) => {
         const elapsed = currentTime - startTime;
         if (elapsed >= duration) {
           setIsTransitioning(false);
@@ -53,11 +55,11 @@ export default function Hero() {
 
   // Effetto per lo scorrimento automatico delle immagini (ottimizzato)
   useEffect(() => {
-    let rafId;
+    let rafId: number;
     let lastTime = 0;
     const interval = 3000; // Cambia immagine ogni 3 secondi
     
-    const tick = (timestamp) => {
+    const tick = (timestamp: number) => {
       if (!lastTime) lastTime = timestamp;
       
       const elapsed = timestamp - lastTime;
@@ -82,7 +84,7 @@ export default function Hero() {
   }, [images.length, setCurrentIndex]);
 
   // Gestione del trascinamento sulla barra di scorrimento
-  const handleMouseDown = (e) => {
+  const handleMouseDown = (e: MouseLike) => {
     setIsDragging(true);
     handleMouseMove(e);
   };
@@ -91,7 +93,7 @@ export default function Hero() {
     setIsDragging(false);
   };
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (e: MouseLike) => {
     if (!isDragging || !sliderRef.current) return;
     
     const sliderRect = sliderRef.current.getBoundingClientRect();

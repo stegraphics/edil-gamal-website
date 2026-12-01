@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X, Globe } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { handleHashNavigation, scrollToTop } from '../utils/scrollHelper';
@@ -23,7 +23,6 @@ export default function Header() {
 
   const location = useLocation();
   const navigate = useNavigate();
-  const isHomePage = location.pathname === '/';
   
   const navItems = [
     { name: 'Home', href: '/', path: '/' },

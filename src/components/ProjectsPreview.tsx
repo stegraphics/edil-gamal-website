@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Calendar } from 'lucide-react';
 import FadeInSection from './FadeInSection';

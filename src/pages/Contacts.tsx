@@ -9,7 +9,7 @@ import Footer from '../components/Footer';
 import { initEmailJS, sendEmail, EmailTemplateParams } from '../services/emailService';
 
 // Risolve il problema dell'icona predefinita mancante in Leaflet
-delete L.Icon.Default.prototype._getIconUrl;
+delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',
   iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',
@@ -304,7 +304,7 @@ export default function Contacts() {
                         <h3 className="font-semibold text-white mb-1">Indirizzo</h3>
                         <p className="text-gray-300">
                           Via Puccini 9<br />
-                          Cinisello Balsamo 22092 (MI)
+                          Cinisello Balsamo 20092 (MI)
                         </p>
                       </div>
                     </div>
@@ -365,7 +365,7 @@ export default function Contacts() {
                             <div className="text-center">
                               <strong>EDIL GAMAL</strong><br />
                               Via Puccini 9<br />
-                              Cinisello Balsamo 22092 (MI)
+                              Cinisello Balsamo 20092 (MI)
                             </div>
                           </Popup>
                         </Marker>

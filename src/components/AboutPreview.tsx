@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowRight, Award, Clock, Users } from 'lucide-react';
 import FadeInSection from './FadeInSection';
 import { Link, useNavigate } from 'react-router-dom';

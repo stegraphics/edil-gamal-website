@@ -1,18 +1,18 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import FadeInSection from '../components/FadeInSection';
 import OptimizedImage from '../components/OptimizedImage';
 import useImagePreload from '../hooks/useImagePreload';
-import { ArrowRight, Building2, Calculator, Hammer, Palette, Settings, ThermometerSun, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, Building2, Hammer, Palette, Settings, ThermometerSun, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function Insights() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
   const insights = [
     {
@@ -76,14 +76,14 @@ export default function Insights() {
   const carouselImages = insights.map(insight => insight.image);
   
   // Usa il hook per il precaricamento intelligente con opzioni avanzate
-  const { isImageLoaded, setCurrentIndex: setPreloadIndex, forcePreload, loadedCount, totalCount } = useImagePreload(carouselImages, {
+  const { setCurrentIndex: setPreloadIndex, forcePreload } = useImagePreload(carouselImages, {
     priority: true,
     preloadNext: 4, // Aumentato da 2 a 4 per precaricare più immagini
     preloadAll: true // Precarica tutte le immagini immediatamente
   });
   
   // Smooth transition with debouncing and RAF for better performance (ottimizzato con useCallback)
-  const handleTransition = useCallback((newIndex) => {
+  const handleTransition = useCallback((newIndex: number) => {
     if (isTransitioning) return;
     
     setIsTransitioning(true);
@@ -108,7 +108,7 @@ export default function Insights() {
       const startTime = performance.now();
       const duration = 300; // Ridotto da 800ms a 300ms per transizioni più veloci
       
-      const animateTransition = (currentTime) => {
+      const animateTransition = (currentTime: number) => {
         const elapsed = currentTime - startTime;
         if (elapsed >= duration) {
           setIsTransitioning(false);
@@ -131,7 +131,7 @@ export default function Insights() {
     handleTransition(newIndex);
   }, [currentIndex, insights.length, handleTransition]);
 
-  const goToSlide = useCallback((index) => {
+  const goToSlide = useCallback((index: number) => {
     if (index !== currentIndex) {
       handleTransition(index);
     }
@@ -146,11 +146,11 @@ export default function Insights() {
   useEffect(() => {
     if (!isAutoPlaying || isTransitioning) return;
     
-    let rafId;
+    let rafId: number;
     let lastTime = 0;
     const interval = 5000; // 5 seconds for better UX
     
-    const tick = (timestamp) => {
+    const tick = (timestamp: number) => {
       if (!lastTime) lastTime = timestamp;
       
       const elapsed = timestamp - lastTime;
@@ -171,12 +171,12 @@ export default function Insights() {
   }, [isAutoPlaying, isTransitioning, nextSlide]);
 
   // Touch handlers for mobile
-  const handleTouchStart = (e) => {
+  const handleTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
   };
 
-  const handleTouchMove = (e) => {
+  const handleTouchMove = (e: React.TouchEvent) => {
     setTouchEnd(e.targetTouches[0].clientX);
   };
 
@@ -249,7 +249,6 @@ export default function Insights() {
                 }}
               >
                 {insights.map((insight, index) => {
-                  const IconComponent = insight.icon;
                   const isRed = insight.color === 'red';
                   
                   return (

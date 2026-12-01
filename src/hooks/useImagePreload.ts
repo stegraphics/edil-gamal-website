@@ -8,7 +8,7 @@ interface UseImagePreloadOptions {
 
 function useImagePreload(
   images: string[],
-  { priority = false, preloadNext = 1, preloadAll = false }: UseImagePreloadOptions = {}
+  { preloadNext = 1, preloadAll = false }: UseImagePreloadOptions = {}
 ) {
   const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
   const [currentIndex, setCurrentIndex] = useState(0);

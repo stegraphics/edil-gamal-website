@@ -1,9 +1,9 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import useInView from '../hooks/useInView';
 
 interface FadeInSectionProps {
   children: ReactNode;
-  delay?: 0 | 100 | 200 | 300 | 400;
+  delay?: number;
   threshold?: number;
   triggerOnce?: boolean;
   className?: string;

@@ -1,11 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import FadeInSection from './FadeInSection';
 import './SectorsPreview.css';
 
 // Utilizziamo il file CSS personalizzato per gestire l'effetto hover
 
 export default function SectorsPreview() {
-  const imageRef = useRef<HTMLImageElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   // Utilizziamo solo i riferimenti necessari per l'immagine e il contenitore
   // Tutti gli effetti hover sono gestiti tramite classi Tailwind CSS

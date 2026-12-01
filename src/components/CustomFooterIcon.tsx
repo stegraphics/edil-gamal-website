@@ -1,5 +1,3 @@
-import React from 'react';
-
 type CustomFooterIconProps = {
   type: 'linkedin' | 'instagram' | 'facebook' | 'map' | 'phone' | 'mail' | 'globe';
   href?: string;

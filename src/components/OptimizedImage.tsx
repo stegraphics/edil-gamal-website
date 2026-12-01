@@ -131,7 +131,7 @@ function OptimizedImage({
             margin: 0,
             padding: 0
           }}
-          fetchpriority="low"
+          fetchPriority="low"
           loading="eager"
           decoding="sync"
         />
@@ -163,7 +163,7 @@ function OptimizedImage({
             onLoad?.();
           }}
           onError={() => setHasError(true)}
-          fetchpriority={priority ? "high" : "auto"}
+          fetchPriority={priority ? "high" : "auto"}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
         />
